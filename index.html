@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FlightDeck Early Access">
+<meta property="og:description" content="FlightDeck for Roon is in Early Access: every room on the screen in front of you, for any Roon endpoint, made for Fire TV and the sofa and at home in any browser.">
+<meta property="og:url" content="https://linvale.github.io/FlightDeck/">
+<meta property="og:image" content="https://linvale.github.io/FlightDeck/img/deck.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<title>FlightDeck Early Access</title>
+<meta name="description" content="FlightDeck for Roon is in Early Access: every room on the screen in front of you, for any Roon endpoint, made for Fire TV and the sofa and at home in any browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Jost:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: black velvet lit from above; real screens framed like televisions and lifted off it; the Sage finish leads. Large type, one reading column, wide galleries. */
+:root{
+  color-scheme:dark;
+  --black:#000000;      /* ground */
+  --velvet:#0d0f0e;     /* panels */
+  --edge:#353b38;       /* frames and rules, never text */
+  --white:#ffffff;      /* all reading text */
+  --gold:#bf9130;       /* goldenrod: actions and emphasis */
+  --tan:#bda88c;        /* large titles */
+  --sage:#a8cfa9;       /* places, devices, addresses */
+  --display:"Jost","Avenir Next","Century Gothic",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Verdana","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{background-color:var(--black);
+  background-image:radial-gradient(ellipse 60% 45% at 85% 100%,rgba(191,145,48,.07) 0%,transparent 70%),
+    radial-gradient(ellipse 70% 55% at 10% 60%,rgba(168,207,169,.06) 0%,transparent 70%),
+    radial-gradient(ellipse 130% 75% at 50% -10%,#232826 0%,#111513 38%,#050606 72%,#000 100%);
+  background-attachment:fixed;color:var(--white);font-family:var(--body);font-size:19px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--black)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--sage);text-underline-offset:4px;text-decoration-thickness:1.5px}
+a:hover{color:var(--white)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+p{margin:0}
+.label{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.addr{font-family:var(--mono);font-size:.88em;color:var(--sage);overflow-wrap:anywhere}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:linear-gradient(180deg,#1a1f1d 0%,#111513 100%);border-bottom:1px solid var(--edge);box-shadow:0 10px 30px -10px rgba(0,0,0,.9)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 28px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white);font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:.02em}
+.brand img{width:38px;height:38px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px}
+nav a{text-decoration:none;color:var(--white)}
+nav a:hover{color:var(--gold)}
+
+.hero{padding-block:60px 40px}
+.hero h1{font-size:clamp(40px,7vw,84px);font-weight:500;line-height:1.04;letter-spacing:-.01em;max-width:12em;margin-top:18px;color:var(--tan)}
+.hero h1 em{font-style:normal;color:var(--white)}
+.hero .lede{font-size:clamp(20px,2.4vw,25px);max-width:32em;margin-top:24px;line-height:1.45}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-block;padding:14px 26px;border:2px solid var(--white);border-radius:8px;text-decoration:none;font-family:var(--display);font-weight:500;font-size:19px;color:var(--white);background:transparent;cursor:pointer}
+.btn:hover{border-color:var(--sage);color:var(--sage)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#000;font-weight:600}
+.btn.primary:hover{background:#d0a444;border-color:#d0a444;color:#000}
+.hero figure{margin-top:52px}
+
+/* a framed screen: bezel, a lit top edge, a deep shadow and a faint warm spill */
+figure{margin:0;min-width:0}
+.screen{display:block;padding:10px;border-radius:16px;background:linear-gradient(160deg,#33393a 0%,#121615 38%,#070908 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 0 0 1px rgba(255,255,255,.07),0 2px 3px rgba(0,0,0,.9),
+    0 26px 44px -14px rgba(0,0,0,.95),0 60px 90px -30px rgba(191,145,48,.18),0 0 0 1px #000}
+.screen img{display:block;width:100%;height:auto;border-radius:7px}
+.phone{padding:9px;border-radius:34px}
+.phone img{border-radius:26px}
+figcaption{font-size:18px;margin-top:18px;line-height:1.45;max-width:40em}
+figcaption b{font-family:var(--display);font-weight:600;color:var(--gold);margin-right:.45em}
+
+section{padding-block:84px;border-top:1px solid var(--edge)}
+section h2{font-size:clamp(32px,4.4vw,50px);font-weight:500;line-height:1.12;max-width:17em;margin-top:14px;color:var(--tan)}
+section .intro{max-width:36em;margin-top:20px;font-size:21px}
+
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:44px}
+.story p + p{margin-top:16px}
+.timeline{border-top:1px solid var(--edge)}
+.timeline div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding-block:16px;border-bottom:1px solid var(--edge)}
+.timeline .when{font-family:var(--display);font-weight:600;color:var(--sage)}
+
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:52px}
+.modes h3{font-size:25px;font-weight:500;margin-top:20px}
+.modes p{margin-top:8px}
+
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px 40px;margin-top:52px}
+.shots .wide{grid-column:1/-1}
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:44px}
+.minis figcaption{font-size:16px;margin-top:12px}
+
+.remote{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:start;margin-top:48px}
+.keys{border-top:1px solid var(--edge)}
+.keys > div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:18px;padding-block:16px;border-bottom:1px solid var(--edge)}
+.keys .k{font-family:var(--display);font-weight:600;font-size:19px;color:var(--sage)}
+.keys strong{color:var(--gold)}
+.next{display:inline-block;margin-left:8px;padding:1px 9px;border:1px solid var(--gold);border-radius:999px;font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);vertical-align:2px;white-space:nowrap}
+.phones{display:flex;gap:24px;justify-content:center;align-items:flex-start}
+.phones figure{width:46%;max-width:240px}
+
+.panel{background:var(--velvet);border:1px solid var(--edge);border-radius:14px;padding:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 30px 50px -24px rgba(0,0,0,.95)}
+.panel h3{font-size:25px;font-weight:500;color:var(--white)}
+.panel p,.panel ul{margin-top:12px}
+.panel ul{padding-left:1.2em}
+.panel li + li{margin-top:6px}
+
+ol.steps{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;counter-reset:s}
+ol.steps li{counter-increment:s;min-width:0}
+ol.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#000;font-family:var(--display);font-weight:600;font-size:21px}
+ol.steps h3{font-size:25px;font-weight:500;margin-top:14px}
+ol.steps p{margin-top:10px}
+.copy{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.copy .addr{font-size:18px;user-select:all;padding:8px 12px;border:1px solid var(--edge);border-radius:8px;background:var(--velvet)}
+.copy button{padding:9px 16px;font-size:16px}
+pre{font-family:var(--mono);font-size:15px;background:var(--velvet);border:1px solid var(--edge);border-radius:10px;padding:14px 16px;margin:14px 0 0;overflow-x:auto;color:var(--white);line-height:1.7}
+.twopanels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:64px}
+
+.specwrap{overflow-x:auto;margin-top:40px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:16px 0;border-bottom:1px solid var(--edge)}
+th{font-family:var(--display);font-weight:600;font-size:19px;color:var(--sage);width:10em;padding-right:24px}
+
+footer{border-top:1px solid var(--edge);padding-block:44px 72px;font-size:17px}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 36px;margin-bottom:20px}
+footer p{max-width:46em}
+
+@media (max-width:900px){
+  .modes{grid-template-columns:minmax(0,1fr)}
+  .minis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .story,.remote,.twopanels{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  body{font-size:18px}
+  .shots,ol.steps{grid-template-columns:minmax(0,1fr)}
+  .shots{gap:44px}
+  .hero{padding-block:40px 28px}
+  section{padding-block:60px}
+  .keys > div,.timeline div{grid-template-columns:minmax(0,1fr);gap:4px}
+  th{width:7em}
+  .screen{padding:6px;border-radius:11px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<style>
+/* Early Access additions: the endpoint promise, the saved-group flow, the two ways to run it. */
+.promise{margin-top:34px;max-width:46em;padding:20px 24px;border-left:4px solid var(--sage);background:linear-gradient(90deg,rgba(168,207,169,.10),rgba(168,207,169,0));border-radius:0 12px 12px 0}
+.promise strong{display:block;font-family:var(--display);font-weight:500;font-size:clamp(22px,2.6vw,28px);line-height:1.3;color:var(--white)}
+.promise span{display:block;margin-top:8px}
+.story-short{max-width:42em;margin-top:28px}
+.story-short p + p{margin-top:16px}
+.flow{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:f}
+.flow li{position:relative;min-width:0;padding:22px 20px 24px;background:var(--velvet);border:1px solid var(--edge);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.flow li::before{counter-increment:f;content:counter(f);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--sage);color:var(--sage);font-family:var(--display);font-weight:600;font-size:18px}
+.flow h3{font-size:22px;font-weight:500;margin-top:14px}
+.flow p{margin-top:6px;font-size:17px}
+.flow .rooms{display:flex;gap:6px;margin-top:14px}
+.flow .rooms i{width:26px;height:26px;border-radius:7px;border:2px solid var(--tan)}
+.flow .rooms.joined{gap:0}
+.flow .rooms.joined i{border-color:var(--gold);background:rgba(191,145,48,.25);border-radius:0}
+.flow .rooms.joined i:first-child{border-radius:7px 0 0 7px}
+.flow .rooms.joined i:last-child{border-radius:0 7px 7px 0}
+.notes{margin-top:30px;max-width:46em;padding-left:1.2em}
+.notes li + li{margin-top:8px}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:48px}
+.ways .panel .label{font-size:13px}
+.ways .panel h3{margin-top:10px;font-size:28px}
+.sub{font-size:clamp(25px,3vw,32px);font-weight:500;margin-top:84px;color:var(--white)}
+.sub + .intro{margin-top:12px}
+.remote .say p + p{margin-top:16px}
+.remote .say{font-size:21px}
+.tested{margin-top:56px;max-width:46em;padding:24px 28px;border:1px solid var(--edge);border-left:4px solid var(--gold);border-radius:0 14px 14px 0;background:var(--velvet);font-size:21px}
+.strips{list-style:none;padding:0;margin:44px 0 0;display:grid;gap:14px}
+.strips li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:20px;align-items:center}
+.strips .name{font-family:var(--display);font-weight:600;font-size:19px;color:var(--sage)}
+.strips .screen{padding:6px;border-radius:12px}
+.strips .screen img{border-radius:6px}
+.knobs{margin-top:28px;max-width:46em}
+@media (max-width:700px){.strips li{grid-template-columns:minmax(0,1fr);gap:6px}}
+@media (max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.ways{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/mark.png" alt="" width="38" height="38">FlightDeck</a>
+    <nav aria-label="Sections">
+      <a href="#modes">Views</a>
+      <a href="#yours">Make it yours</a>
+      <a href="#groups">Saved groups</a>
+      <a href="#run">Two ways to run it</a>
+      <a href="#join">Join</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <p class="label">For Roon · Early Access</p>
+    <h1>Every room in your house, on the screen in front of <em>you</em>.</h1>
+    <p class="lede">FlightDeck shows and controls your Roon rooms on a television, a tablet or any browser. It is made first for the TV and the sofa, run from the remote, and every screen can be set up its own way.</p>
+    <p class="promise"><strong>Works with any Roon endpoint.</strong><span>And it runs on your Fire TV. Install FlightDeck as an app on a Fire TV stick (Fire OS or Vega OS) and it runs entirely on the stick, with no NAS, Raspberry Pi or PC to set up; all it needs is your Roon Server. Or run it on a server at home and open it in any browser, on a phone, tablet or TV. Either way, your endpoints play the music exactly as they do now, and FlightDeck is the screen and the controls.</span></p>
+    <div class="cta">
+      <a class="btn primary" href="#join">Join Early Access</a>
+      <a class="btn" href="#modes">See it on a TV</a>
+    </div>
+    <figure>
+      <span class="screen"><img src="img/deck.jpg" alt="The Deck on a television: every Roon room as a card, each with its cover, track, artist, transport, progress and volume" width="1600" height="900"></span>
+      <figcaption><b>The Deck</b>Every room on one television, each with its own cover, controls and volume. Extensively tested with up to sixteen rooms playing at once.</figcaption>
+    </figure>
+  </div>
+
+  <section id="story">
+    <div class="wrap">
+      <p class="label">The story</p>
+      <h2>It began as a support screen for RHEOS.</h2>
+      <div class="story-short">
+        <p>RHEOS has been a trusted Roon extension since 2022. While rebuilding it, I started a small screen to keep an eye on every room. It kept growing, and it is now FlightDeck: its own app, built for Fire TV and just as much at home in a browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="modes">
+    <div class="wrap">
+      <p class="label">Three ways to see it</p>
+      <h2>The Deck, a room's own screen, and your library beside the music.</h2>
+      <p class="intro">Each screen chooses its view, and can change it in a press. Every screen in the house shows the same rooms and the same music.</p>
+      <div class="modes">
+        <figure>
+          <span class="screen"><img src="img/deck.jpg" alt="The Deck: every room as a card" width="1600" height="900" loading="lazy"></span>
+          <h3>The Deck</h3>
+          <p>Rooms together, filtered by All rooms, Now playing, Stopped or paused, or Fixed groups. Step into any card to play, skip and set its volume.</p>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/face-artist.jpg" alt="A room's screen: the Mambo Sinuendo cover over a soft photograph of Ry Cooder" width="1600" height="900" loading="lazy"></span>
+          <h3>Face</h3>
+          <p>One room, full screen: the cover, the track and the format, with controls and the queue a press away.</p>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/browse-albums.jpg" alt="Browse: the album wall with an alphabet bar, a menu on the left and the playing room on the right" width="1600" height="900" loading="lazy"></span>
+          <h3>Browse</h3>
+          <p>Your library down the left, the playing room on the right, and Albums, Artists, Composers, Genres and Tags in between.</p>
+        </figure>
+      </div>
+
+      <div class="shots">
+        <figure class="wide">
+          <span class="screen"><img src="img/face-controls.jpg" alt="A room's screen with its controls: library tabs on the left, transport and volume on the right, search and room picker at the top" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>A press of the remote</b>The room's controls come up around the music: your library on the left, transport and volume on the right, search and the room picker along the top. Leave it, and only the music stays.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/real-study-centred.jpg" alt="A room's screen: the Chávez Ravine cover centred over a blurred photograph of Ry Cooder" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>The album</b>The cover is the hero, with the artist softly behind it.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/real-study-centred-artist.jpg" alt="The same screen after a press of the cover: Ry Cooder's photograph sharp and full screen, the cover small in the corner" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Press the cover</b>The artist comes forward, sharp and full screen, and the cover steps into the corner. Press again for the next picture, or to go back to the album.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/browse-genre.jpg" alt="A genre page: Listen and Browse boxes over a list of sub-genres" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Genres</b>Play a whole genre, shuffle it or start its radio, or go deeper into its artists, albums and sub-genres.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/search.jpg" alt="Search music with suggestions for 'miles': Miles Davis, Kind of Blue and more" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Search as you type</b>A few letters bring up Roon's own matches.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/radio.jpg" alt="Live Radio: saved stations BBC Radio 3, BBC Radio 4, The New Classical and WHYY" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Live radio</b>Your saved stations one press from playing, with Featured picks and Roon's directory to discover.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/random.jpg" alt="Random pick: a random album shown with Play album, Radio from this album and Try another" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Random pick</b>Can't decide? FlightDeck suggests an album, an artist or a favourite. Nothing plays until you choose.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="yours">
+    <div class="wrap">
+      <p class="label">Make it yours</p>
+      <h2>Every screen can have its own look.</h2>
+      <p class="intro">The kitchen tablet can be calm and plain while the living-room TV shows the artist. Each screen keeps its own layout, finish and background, and changing one never touches another.</p>
+
+      <h3 class="sub">Cover on the left or the right, or inside a progress ring</h3>
+      <div class="shots">
+        <figure>
+          <span class="screen"><img src="img/real-panel-left.jpg" alt="Panel left: the Mambo Sinuendo cover on the left, María la Lo by Ry Cooder and Manuel Galbán beside it" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Panel, left</b>The cover on the left, the track beside it, a progress line below.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/real-panel-right.jpg" alt="Panel right: Stacey Kent's The Summer We Crossed Europe in the Rain on the right" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Panel, right</b>The same screen turned the other way, to suit the room.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/real-ring-left.jpg" alt="Ring left: a progress ring around Meshell Ndegeocello's cover, on the left" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Ring, left</b>A progress ring around the square cover, with the time it ends.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/real-ring-right.jpg" alt="Ring right: a progress ring around the Misturada 3 cover, on the right" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Ring, right</b>Or centred. Every layout comes left, centred or right.</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub" id="progress">Progress, the way you like it</h3>
+      <p class="intro">Five styles for the bar, each following Roon's own position: never a guess, never a timer of its own. Shown here on the same track as it played.</p>
+      <ul class="strips" aria-label="Progress bar styles">
+        <li><span class="name">Continuous</span><span class="screen"><img src="img/strip-line.jpg" alt="A continuous progress line with a ball at the current position, 5:26 of 8:23" width="1840" height="72" loading="lazy"></span></li>
+        <li><span class="name">Dots</span><span class="screen"><img src="img/strip-dots.jpg" alt="A row of small dots, lit up to the current position" width="1840" height="72" loading="lazy"></span></li>
+        <li><span class="name">Segments</span><span class="screen"><img src="img/strip-segments.jpg" alt="A dashed line, lit up to the current position" width="1840" height="72" loading="lazy"></span></li>
+        <li><span class="name">Filling circles</span><span class="screen"><img src="img/strip-circles.jpg" alt="A row of circles filling one by one" width="1840" height="72" loading="lazy"></span></li>
+        <li><span class="name">Roon waveform</span><span class="screen"><img src="img/strip-waveform.jpg" alt="The track's waveform from Roon, lit up to the current position" width="1840" height="72" loading="lazy"></span></li>
+      </ul>
+      <p class="knobs">Then make it thin, regular or bold; mark the position with a ball, a line or nothing; and show or hide the clock and the time the track ends. Or hide the bar altogether.</p>
+      <div class="shots">
+        <figure>
+          <span class="screen"><img src="img/real-prog-ring-waveform.jpg" alt="Roon's waveform wrapped in a circle around the Chávez Ravine cover" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Around the cover</b>On the ring layouts, Roon's waveform wraps all the way around the artwork.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/real-prog-settings.jpg" alt="Design settings, Progress: clock and bar shown or hidden, bar style, thickness, position marker, end time and lyrics" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Settings · Progress</b>Every choice in one place, for each room on each screen, previewed as you choose.</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub">Live lyrics, if you want them</h3>
+      <p class="intro">Turn lyrics on and they follow the music line by line, when synchronized lyrics are available for the recording. Leave them off and the screen stays clear.</p>
+      <div class="shots">
+        <figure class="wide">
+          <span class="screen"><img src="img/real-lyrics.jpg" alt="Behind Blue Eyes by The Who: the lyric line 'Behind blue eyes' lit in a row of lines across the top, above the Who's Next cover in a progress ring" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Lyrics</b>The line being sung is lit; the lines before and after it fade to either side.</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub">Finishes</h3>
+      <div class="minis">
+        <figure>
+          <span class="screen"><img src="img/finish-sage.jpg" alt="Herbie Hancock's Head Hunters on the Sage finish: a soft green glow" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Sage</b>A soft green glow, and where FlightDeck starts.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/finish-slate.jpg" alt="The same track on the Slate finish: a cool blue-grey glow" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Slate</b>A cool blue-grey.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/finish-warm.jpg" alt="The same track on the Warm finish: a brown, lamplit glow" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Warm</b>A lamplit brown.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/finish-black.jpg" alt="The same track on the Near black finish: almost no glow" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Near black</b>Almost dark, for a cinema room.</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub">Backgrounds</h3>
+      <div class="minis">
+        <figure>
+          <span class="screen"><img src="img/face-sage.jpg" alt="A room's screen on the plain glow" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Plain glow</b>The finish alone, quiet behind the cover.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/face-artist-norah.jpg" alt="Norah Jones' cover over a soft photograph of her" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Artist photo</b>A soft picture of whoever is playing.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/living-cut-paper.jpg" alt="Living Art, Cut Paper: slow-moving paper shapes behind the cover" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Living Art · Cut Paper</b>Shapes that drift slowly behind the music.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/living-hours.jpg" alt="Living Art, Hours: a dusk sky behind the cover, its sun setting as the track plays" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Living Art · Hours</b>A scene that follows the track: the sun or moon rises and sets as the song plays.</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub">Settings, on the screen itself</h3>
+      <div class="shots">
+        <figure>
+          <span class="screen"><img src="img/settings-living-art.jpg" alt="Design settings, Backgrounds: Living Art styles shown as small live previews" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Living Art</b>Each moving scene is shown as a small live preview. Many follow the track as it plays: branches unfold, ferns unfurl, clouds cross the sky, and some swell with the music's loudness.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/settings-layout.jpg" alt="Design settings, Layout: panel left, centred or right, ring layouts and ambient" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Layout</b>Panel or ring, left, centred or right, or ambient. The screen previews each choice as you go.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/settings-appearance.jpg" alt="Design settings, Appearance: Refined or Original controls, finishes Sage, Slate, Warm and Near black" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Appearance</b>Four finishes, Sage, Slate, Warm and Near black, with dark, grey or light surfaces.</figcaption>
+        </figure>
+        <figure>
+          <span class="screen"><img src="img/settings-display.jpg" alt="Design settings, Display: remote navigation, pointer speed, dimming and blanking" width="1600" height="900" loading="lazy"></span>
+          <figcaption><b>Display</b>How the remote moves, when the screen dims or blanks, and which Roon profile it uses. Help and About are in Settings too.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="groups">
+    <div class="wrap">
+      <p class="label">Saved groups</p>
+      <h2>Save a group of rooms once. Press Play, and they come together.</h2>
+      <p class="intro">Name a combination you use often, the kitchen and dining room, or the whole downstairs. Press Play on the saved group and FlightDeck brings those rooms together in Roon for you. When the music stops, or has stayed paused for a few seconds, they go back to being separate rooms. The saved group stays, ready for next time.</p>
+      <ol class="flow" aria-label="How a saved group works">
+        <li><h3>Save it</h3><p>Choose the rooms and give the group a name.</p><span class="rooms" aria-hidden="true"><i></i><i></i><i></i></span></li>
+        <li><h3>Press Play</h3><p>On the saved group, from the Deck or its own screen.</p><span class="rooms" aria-hidden="true"><i></i><i></i><i></i></span></li>
+        <li><h3>Together</h3><p>FlightDeck groups the rooms in Roon, and the music plays in all of them.</p><span class="rooms joined" aria-hidden="true"><i></i><i></i><i></i></span></li>
+        <li><h3>Apart again</h3><p>Stopped, or paused for a few seconds: the rooms separate. The saved group stays.</p><span class="rooms" aria-hidden="true"><i></i><i></i><i></i></span></li>
+      </ol>
+      <ul class="notes">
+        <li>A group brings together rooms Roon can group, following Roon's own rules.</li>
+        <li>Every room stays usable on its own.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="remote">
+    <div class="wrap">
+      <p class="label">The remote</p>
+      <h2>Made for the TV remote, and readable from across the room.</h2>
+      <div class="remote">
+        <div class="say">
+          <p>On a TV, FlightDeck is controlled with the D-pad when there is one, or with a pointer if you prefer. The words are sized for a sofa ten feet away.</p>
+          <p>In a browser, the mouse and keyboard work as you would expect.</p>
+        </div>
+        <div>
+          <div class="phones">
+            <figure><span class="screen phone"><img src="img/phone-deck.jpg" alt="FlightDeck on a phone: rooms as a list with play buttons and volume steps" width="780" height="1688" loading="lazy"></span></figure>
+            <figure><span class="screen phone"><img src="img/phone-remote.jpg" alt="FlightDeck on a phone as a remote for one room" width="780" height="1688" loading="lazy"></span></figure>
+          </div>
+          <p style="margin-top:22px;text-align:center">With the host edition, phones and tablets become touch remotes. Add it to the home screen and it opens like an app.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="run">
+    <div class="wrap">
+      <p class="label">Two ways to run it</p>
+      <h2>On the stick by itself, or from a server for every screen.</h2>
+      <div class="ways">
+        <div class="panel">
+          <p class="label">Standalone app · Fire OS 6 and later · Vega OS</p>
+          <h3>Everything on the stick</h3>
+          <p>Separate builds for Fire OS and for Vega OS run the FlightDeck extension on the stick itself. No NAS, Raspberry Pi or PC is needed to host FlightDeck.</p>
+          <p>Install the app and open it, then enable its named entry in <strong>Roon → Settings → Extensions</strong>. Each stick has its own entry. Your Roon Server must still be running and reachable on your home network.</p>
+          <p>The app is the screen for the TV it is plugged into. To use phones, tablets or other browsers too, add the host edition.</p>
+        </div>
+        <div class="panel">
+          <p class="label">Host edition · browsers and the connected TV viewer</p>
+          <h3>One server, every screen</h3>
+          <p>Run the FlightDeck extension once on an always-on Linux machine (Docker, amd64 or arm64, port 8440), then open it on any screen: <span class="addr">http://flightdeck.local:8440</span> in a browser, or the connected Fire TV viewer.</p>
+          <p>It comes alone or in a combined package with RHEOS 0.20.0.21. The host edition also backs up and restores your settings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <p class="label">Join Early Access</p>
+      <h2>Four steps to your first FlightDeck screen.</h2>
+      <p class="tested">These are still test builds, but they have been extensively tested. Now we need confirmation in many different setups, and yours could be one of them.</p>
+      <ol class="steps">
+        <li>
+          <h3>Ask to join</h3>
+          <p>Write to us with the screens you would like to use (a Fire OS stick, a Vega stick, browsers) and roughly how many rooms you have. You will receive the downloads and step-by-step instructions for your choice.</p>
+          <div class="copy"><span class="addr" id="email">rheos.control@gmail.com</span><button class="btn" type="button" id="copy-email">Copy address</button></div>
+        </li>
+        <li>
+          <h3>Install it</h3>
+          <p>Either install the standalone app on your stick, or run the host edition on your server. Updating an earlier FlightDeck keeps its settings, data and Roon authorization.</p>
+        </li>
+        <li>
+          <h3>Enable it in Roon</h3>
+          <p>In Roon, open <strong>Settings → Extensions</strong> and enable FlightDeck (on a stick, that stick's own entry). Your rooms appear within a few seconds.</p>
+        </li>
+        <li>
+          <h3>Open it on a screen</h3>
+          <p>Open the app on the stick, or <span class="addr">http://flightdeck.local:8440</span> in any browser on a television, tablet, phone or computer.</p>
+        </li>
+      </ol>
+
+      <h2 style="margin-top:84px">The details</h2>
+      <div class="specwrap">
+        <table>
+          <tr><th>Rooms</th><td>Any Roon endpoint. HEOS players and RHEOS are not required</td></tr>
+          <tr><th>Screens</th><td>Standalone apps for Fire OS 6 and later and for Vega OS; any current browser on a computer, tablet, phone or TV; the connected Fire TV viewer with a host</td></tr>
+          <tr><th>Runs on</th><td>The stick itself (standalone app), or Docker on Linux, amd64 or arm64, port 8440 (host edition)</td></tr>
+          <tr><th>Needs</th><td>Your Roon Server, running on the same home network</td></tr>
+          <tr><th>Audio</th><td>FlightDeck plays no audio. Your Roon endpoints play the music exactly as they do now</td></tr>
+          <tr><th>Privacy</th><td>No account, no analytics, no advertising. It talks to your Roon Server on your own network</td></tr>
+          <tr><th>Version</th><td>FlightDeck 0.1.0-beta.20261126.2; the combined package carries RHEOS 0.20.0.21</td></tr>
+          <tr><th>Price</th><td>Free during Early Access</td></tr>
+          <tr><th>Licence</th><td>FSL-1.1-MIT: the source is published, and each version becomes MIT after two years</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Questions and Early Access: <span class="addr">rheos.control@gmail.com</span></span>
+      <a href="https://github.com/LINVALE/FlightDeck">Source on GitHub</a>
+    </div>
+    <p>FlightDeck is an independent project. It is not affiliated with or endorsed by Roon Labs; "for Roon" describes what it works with. Roon, Fire TV, HEOS, Denon, Marantz and the album art shown belong to their owners. Every screen shown is a real capture from the author's own house.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var button = document.getElementById('copy-email'), address = document.getElementById('email');
+  if (!button || !address) return;
+  button.addEventListener('click', function () {
+    var text = address.textContent;
+    function select() { var range = document.createRange(); range.selectNodeContents(address); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range); button.textContent = 'Selected: copy it'; }
+    try {
+      navigator.clipboard.writeText(text).then(function () { button.textContent = 'Copied'; }, select);
+    } catch (e) { select(); }
+  });
+})();
+</script>
+
+</body>
+</html>
