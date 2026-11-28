@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="img/icon.png">
+<title>FlightDeck for Roon: privacy</title>
+<meta name="description" content="Privacy notice for FlightDeck for Roon: no account, advertising or analytics.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Jost:wght@500;600&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --black:#000000; --velvet:#0d0f0e; --edge:#353b38; --white:#ffffff; --tan:#bda88c; --sage:#a8cfa9; --muted:#c9cfcc;
+  --display:"Jost","Avenir Next","Century Gothic",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Verdana","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--white);font-family:var(--body);font-size:19px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:48px max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}
+h1{font-family:var(--display);font-weight:600;color:var(--tan);font-size:clamp(32px,6vw,46px);line-height:1.15;margin:0 0 8px}
+h2{font-family:var(--display);font-weight:500;color:var(--tan);font-size:26px;margin:40px 0 8px}
+.updated{color:var(--muted);margin:0 0 24px}
+a{color:var(--sage);text-underline-offset:4px;text-decoration-thickness:1.5px}
+ul{padding-left:1.2em}li{margin:0 0 10px}
+.lede{font-size:21px}
+.back{display:inline-block;margin-top:48px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>FlightDeck for Roon: privacy</h1>
+<p class="updated">Last updated 28 November 2026</p>
+<p class="lede">FlightDeck for Roon is a remote control and display for your Roon music system. It has no account,
+advertising or analytics, and it doesn't send usage reports to its developer.</p>
+
+<h2>What it connects to</h2>
+<ul>
+<li><strong>Your Roon Core, on your home network.</strong> FlightDeck finds the Core by local discovery, or uses an
+address you type in. It reads what Roon is playing and your library, and sends Roon the commands you give (play, pause,
+volume, grouping and so on). That traffic stays between FlightDeck and your Core. Roon's own services, such as
+streaming and metadata, are run by Roon under Roon's privacy policy.</li>
+<li><strong>Other devices.</strong> On a Fire TV, FlightDeck shows its pages only on that TV and accepts no
+connections from other devices. If you run FlightDeck on your own computer instead, it serves its pages to phones and
+browsers on your home network.</li>
+</ul>
+
+<h2>Online look-ups, only when you ask</h2>
+<p>Some features look things up on the internet. They send only what the look-up needs, and only when you use them:</p>
+<ul>
+<li><strong>Lyrics</strong> sends the track's title, artist, album and length to <a href="https://lrclib.net">LRCLIB</a>.</li>
+<li><strong>Artist links</strong> send the artist's name to <a href="https://www.wikidata.org">Wikidata</a> to find the
+artist's own website and catalogue pages.</li>
+<li><strong>Composer portraits</strong>, when you choose Wikimedia as the source, send the composer's name to Wikidata
+and Wikimedia Commons, and download the picture.</li>
+<li><strong>Links you open</strong>, for example to an artist's website, Wikipedia or YouTube, take you to that site,
+which has its own privacy practices.</li>
+</ul>
+<p>None of these look-ups includes your name, account, location or listening history. Like any internet request, they
+reveal your internet address to the service.</p>
+
+<h2>What it stores on the device</h2>
+<p>FlightDeck keeps these on the device it runs on, so it works the same way next time:</p>
+<ul>
+<li><strong>Roon's pairing details</strong>, so the Core recognises FlightDeck without you enabling it again, and an
+identifier for this device. If you typed in your Core's address, that is kept too.</li>
+<li><strong>Your settings and choices:</strong> the room you were using, designs, layouts, room and group names you set,
+and similar preferences.</li>
+<li><strong>Recent activity</strong>, used for the Recent view: what played recently and when.</li>
+<li><strong>Caches</strong> of lyrics, artist links and portraits you looked up, so they aren't fetched again. Cached
+entries expire.</li>
+</ul>
+<p>None of this is sent to the developer. To remove it all, uninstall FlightDeck, or clear its data in your device's
+settings: on a Fire TV, <strong>Settings → Applications → Manage Installed Applications → FlightDeck for Roon → Clear
+data</strong>. Roon may then ask you to enable FlightDeck again.</p>
+
+<h2>Support</h2>
+<p>If you contact us for help, we see only what you choose to send: your message and any log file you decide to share.
+FlightDeck never sends logs by itself.</p>
+
+<h2>The stores and Roon</h2>
+<p>Amazon, and any other store you install FlightDeck from, may collect information under its own terms. Roon handles
+your Roon account and music services under its own terms. FlightDeck is not made, endorsed or supported by Roon
+Labs.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy: <a href="mailto:rheos.control@gmail.com">rheos.control@gmail.com</a></p>
+
+<a class="back" href="./">← FlightDeck Early Access</a>
+</main>
+</body>
+</html>
