@@ -1,207 +1,84 @@
-# FlightDeck
+# FlightDeck for Roon
 
-Display and control faces for **every Roon zone** — a Roon add-in, not a RHEOS feature.
+See what’s playing in every room, browse your library and control Roon from a phone, tablet or TV browser. FlightDeck connects directly to Roon Server. It works with Roon Ready devices, RHEOS rooms and other outputs enabled in Roon. You can use it without RHEOS.
 
-FlightDeck pairs with your Roon Core as an ordinary extension and subscribes to zones, which is core-wide.
-That means it serves RHEOS rooms and Roon Ready rooms alike, and needs nothing from RHEOS.
+**Version 0.9.14** · [Install with Docker](release/INSTALL-DOCKER.md) · [Update an existing installation](release/INSTALL-DOCKER.md#update) · [Docker Hub](https://hub.docker.com/r/rheos/flightdeck/tags)
 
-- **Room Face** `/<room>` (for example `/study`) — a now-playing screen for a chosen room. Existing `/face/<zoneId>` bookmarks also work.
-- **The Deck** `/` — every zone at a glance, ordered by **most recently played**.
+![Susie Arioli Band with Jordan Officer, playing I’ll Never Smile Again from Pennies from Heaven](docs/face-dial-artist.png)
 
-*FlightDeck is not affiliated with or certified by Roon Labs. "for Roon" is descriptive only.*
+*Susie Arioli Band · I’ll Never Smile Again · Pennies from Heaven. The original FlightDeck artist view.*
+
+## Get started
+
+1. [Install FlightDeck 0.9.14](release/INSTALL-DOCKER.md) on a Linux computer on the same network as Roon Server. One server can serve all your screens.
+2. In Roon, go to **Settings → Extensions** and enable **FlightDeck** by Linvale.
+3. Open `http://flightdeck.local:8440/` in a browser. If your device can’t find that name, use the server’s LAN address in its place.
+
+Already running FlightDeck alongside RHEOS? [Update that installation](release/INSTALL-DOCKER.md#update) to keep your pairing and settings.
+
+The [Roon Extension Manager listing](https://github.com/TheAppgineer/roon-extension-repository/pull/26) is under review. The standalone Docker image is available now.
 
 ## Example screens
 
-- [The Deck (live 22 zones)](docs/wall-live-22-zones.png)
-- [Presence face (live album art)](docs/face-presence-live.png)
-- [Wheel face (artist sample)](docs/face-dial-artist.png)
-- [Classic face (album sample)](docs/face-classic.png)
-- [Libretto face (album sample)](docs/face-libretto.png)
+The screens below show **FlightDeck 0.9.14** with real album covers and example rooms. The library filters use optional **Deep Roon** features. You can enable them in FlightDeck’s settings under **Roon → Settings → Extensions**.
 
-![The Deck (live 22 zones)](docs/wall-live-22-zones.png)
+### The Deck
 
-![Presence face (live album art)](docs/face-presence-live.png)
+![The Deck showing room cards, artwork and individual volume controls for a group](docs/0.9.14/deck.png)
 
-![Wheel face (artist sample)](docs/face-dial-artist.png)
+See what’s playing, group compatible outputs and adjust the volume of the whole group or a single speaker. Open a room for full-screen artwork and playback controls.
 
-![Classic face (album sample)](docs/face-classic.png)
+### Now Playing
 
-![Libretto face (album sample)](docs/face-libretto.png)
+Give each screen its own layout. Put the artwork on the left, in the centre or on the right, choose a progress ring, or switch to Ambient. Save a room bookmark to follow that speaker when it joins a group.
 
-## Control examples
+![Jill Barber’s A Wish Under My Pillow with the Mischievous Moon cover and group controls](docs/0.9.14/now-playing.png)
 
-- [Face controls (non-puck, full chrome)](docs/face-controls.png) (transport, seek/progress, face switching, volume)
-- [Face controls (revealed chrome)](docs/face-revealed.png) (transport row + volume scale over live art)
-- [Deck controls (live zones)](docs/wall-live-22-zones.png) (quick room actions + inline control rows)
+### Browse on a tablet or phone
 
-These views include the control chrome (transport + seek/progress + volume) so you can see how interaction works,
-not just the art direction.
+Choose a room, then open **Browse**. Explore albums, artists, composers and genres, search the library, or find a live radio station. On a phone, filter by genre, release year or rating, then sort the results by most played. **Apply filters** and **Reset** stay within reach as you scroll.
 
-![Face controls (non-puck, full chrome)](docs/face-controls.png)
+![Browsing a library of albums on a tablet](docs/0.9.14/tablet.png)
 
-![Face controls (revealed chrome)](docs/face-revealed.png)
+<p align="center">
+  <img src="docs/0.9.14/phone.png" width="320" alt="FlightDeck Browse on a phone in portrait orientation">
+</p>
 
-![Deck controls (live zones)](docs/wall-live-22-zones.png)
+### A display for the room
 
-## Browse examples (controls + depth)
+Bookmark `/now` on a TV to follow what’s playing, or choose one room for a permanent display.
 
-- [Browse genres](docs/browse-genres.png) (top-level category controls)
-- [Browse composers](docs/browse-composers.png) (deeper catalog branch)
-- [Browse albums](docs/browse-albums.png) (cover-rich result level)
-- [Browse alphabet rail](docs/browse-alphabet.png) (fast jump control for large libraries)
+![Charles Lloyd’s Dreamweaver anthology in the Ring layout](docs/0.9.14/ring.png)
 
-Typical depth looks like:
+*Featured albums include [Mischievous Moon by Jill Barber](https://jillbarber.bandcamp.com/album/mischievous-moon) and [Dreamweaver by Charles Lloyd](https://www.theshfl.com/album/Dream-Weaver-The-Charles-Lloyd-AnthologyThe-Atlantic-Years-19661969). Artwork belongs to its respective owners.*
 
-- Genres -> Artists -> Albums -> Tracks
-- Composers -> Works -> Recordings
+## Useful bookmarks
 
-The screenshots below show both the browse controls and the hierarchy depth in live navigation states.
+Add these paths to your FlightDeck address. For a room named Study, the complete bookmark is `http://flightdeck.local:8440/study`.
 
-![Browse genres](docs/browse-genres.png)
+| Path | What it opens |
+| --- | --- |
+| `/` | The Deck with all your rooms |
+| `/now` | A display that follows playback |
+| `/study` | A display for Study. Substitute your own room name. |
+| `/phone/study` | A phone remote for Study |
+| `/setup` | TV setup instructions |
+| `/secure` | Optional local HTTPS setup |
 
-![Browse composers](docs/browse-composers.png)
+Keep FlightDeck on your home network. Anyone who can open its pages can control your Roon zones.
 
-![Browse albums](docs/browse-albums.png)
+## Source and feedback
 
-![Browse alphabet rail](docs/browse-alphabet.png)
+The screenshots and installation guide describe the **0.9.14 Docker release**. The source on this branch is an earlier development snapshot. Building it locally gives you that older interface.
 
-## Audio quality metadata
-
-Sample rate and bit depth are not currently shown in FlightDeck.
-
-At the moment, the extension path used here provides now-playing lines, artwork, transport state, and seek/length,
-but not a stable sample-rate/bit-depth field in this UI model.
-
-If Roon exposes those fields to extensions in a future API path, FlightDeck can add them.
-
-## Why it exists
-
-Roon's own Display is a **push** model: the Core owns the display session, the app starts it onto a zone, and
-when the session lapses the screen has no authority to recover. The community record is consistent — it
-freezes after 10–20 minutes, times out to a screensaver, vanishes from the Displays list, and needs a human
-with a remote.
-
-> A Roon Display is something Roon does **to** a screen.
-> A FlightDeck Face is something a screen does **for itself**.
-
-The screen owns its zone and its face (URL + local memory); the server holds no per-screen state; nothing to
-start and nothing to expire. A client-side 25-second no-frame watchdog closes and reopens the stream, because
-`EventSource` never notices a half-open TCP socket — which *is* the "freezes after 20 minutes" symptom.
-
-## Quick install (2 minutes)
-
-FlightDeck is installable now from source. It is not in Roon Extension Manager yet.
-
-1. Install Node.js 24+.
-2. Copy/paste:
-
-```bash
-git clone https://github.com/LINVALE/FlightDeck.git
-cd FlightDeck
-npm install
-npm start
-```
-
-3. In Roon: **Settings -> Extensions** -> enable **FlightDeck**.
-4. Open the URL printed in the terminal on your phone, tablet, or TV browser.
-
-If `flightdeck.local` does not resolve on a device, use the LAN IP URL instead (`http://<your-lan-ip>/`).
-
-**With Docker:** one image, on port 8440, for amd64 and arm64 — see [release/INSTALL-DOCKER.md](release/INSTALL-DOCKER.md).
-RHEOS's installer adds the same image beside RHEOS, with an On/Off switch in RHEOS's settings.
-
-## Optional configuration
-
-- `FLIGHTDECK_PORT`: defaults to `80` (falls back to `8440`)
-- `FLIGHTDECK_DATA`: defaults to `./data`
-- `FLIGHTDECK_NAME`: defaults to `flightdeck`
-
-Advanced network setup notes are in `docs/tv-setup.md`.
-
-## On a TV
-
-Samsung, LG and Fire TV each need a slightly different setup, and one shared trick:
-make the address short with a router DNS record so it is typeable on a remote.
-Step-by-step per platform, including why no native app exists: **`docs/tv-setup.md`**.
-
-## Faces
-
-All five are **user-selectable** — the ranking below decides what loads first, not what survives.
-
-| Face | `?face=` | Signature |
-|------|----------|-----------|
-| **Presence** (default) | `presence` | Blurred artist behind an untouched cover; progress is a runway of approach lamps |
-| Wheel | `wheel` (old `dial` links still work) | A ring instrument opposite the cover; remaining time and `ENDS hh:mm`; idle becomes a clock |
-| Classic-Plus | `classic` | Roon's grammar done properly; the largest cover |
-| Ambient Canvas | `canvas` | A generative field in the cover's own colours |
-| Libretto | `libretto` | Concert-programme typography |
-
-`?face=` always wins; otherwise the screen remembers per zone. On a TV, arrow keys cycle faces.
-
-We preserve album art unchanged except in the puck interface.
-
-## Browser floor
-
-Chromium 63 (Samsung 2019+, LG 2020+) and iPadOS Safari 15. That rules out `clamp()`, container queries,
-`aspect-ratio`, `conic-gradient`, `backdrop-filter`, flex `gap`, `?.` and `??`. The progress ring is SVG
-`stroke-dashoffset`; blur is a tiny canvas scaled up.
-
-## Development
-
-```bash
-npm test
-npm run lint:floor
-node scripts/preview.ts
-```
-
-The Roon packages (`node-roon-api`, `-transport`, `-browse`, `-settings`, all Apache-2.0) install with `npm install`.
-
-## Status
-
-FlightDeck is available as an early public build with core screens, controls, and browse flows in place.
-For a live validation checklist, see `docs/tv-drill.md`.
+[Report a problem](https://github.com/LINVALE/FlightDeck/issues) with your FlightDeck version, browser, device and steps to reproduce it. Please remove private details from any screenshots or logs.
 
 ## Licence
 
-**FSL-1.1-MIT** — Functional Source License 1.1, MIT Future License. Copyright 2026 Peter Richardson.
-Full text in [`LICENSE`](LICENSE); the same licence RHEOS carries, deliberately, so code moves freely between
-the two repositories.
+FlightDeck is free for home use. See the [Functional Source License 1.1 with MIT Future License](LICENSE) for the terms. Copyright © 2026 Peter Richardson.
 
-FSL is a **Fair Source / source-available** licence — **not** an open-source one. The source is published and
-you may read it, run it, and modify it for your own use: internal use and access is an express permitted
-purpose, which covers everything a home user or tester actually does. What it withholds is competing
-commercial use — you may not sell it or build a competing commercial product on it. That restriction is
-time-limited, not permanent: **each version converts to MIT two years after its release**, at which point it
-becomes open source in the ordinary sense.
+Donations are optional. They support development and carry no entitlement to support, features or priority. Bug reports and hardware observations are welcome. We’re currently keeping code contributions closed.
 
-### Money and code
+See the [third-party notices](THIRD-PARTY-NOTICES.md) for the Lucide icons. The Roon API packages are licensed under Apache 2.0.
 
-**Optional donations.** FlightDeck is free and stays free. If it earns a place on your screen you may support
-the work, entirely at your discretion. A donation funds development — it does not purchase support, a warranty,
-a feature, or any priority. The licence disclaims warranty and there is no support undertaking.
-
-**We are not currently accepting code contributions.** Bug reports, logs and hardware observations are very
-welcome and genuinely useful. Patches and pull requests are not being accepted at this time, so that copyright
-in the work stays with a single holder.
-
-### Third-party
-
-- **Lucide** (ISC) — genre and category icons, vendored into `assets/icons/`. See
-  [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
-- **`node-roon-api`, `-transport`, `-image`** (Apache-2.0) — runtime dependencies, not vendored. Their licence
-  texts ship with any distributed bundle.
-
-*FlightDeck is not affiliated with or certified by Roon Labs.*
-
-## Browser support
-
-FlightDeck targets **recent smart-TV browsers**. A TV whose built-in browser is too old is served by a **Fire TV
-stick or Roku**, not by a compatibility layer — transpiling and polyfilling the client is explicitly out of scope
-for this project.
-
-The client uses template literals, `class`, spread, optional chaining, `fetch()` and `EventSource`. On a browser
-that predates those the script fails at **parse**, so the page paints its shell and sits on "connecting…" forever.
-**A stuck "connecting…" on an old TV is a SyntaxError, not a network or API fault** — don't debug it as one.
-Example observed case: Samsung built-in browser, `Copyright 2010`, `BIN_B:170210_1.1.527`.
-
-`/now` is not a lighter page — `/now`, `/face` and `/face/` all route to the same `renderFacePage`.
+FlightDeck is independent of Roon Labs and has no affiliation or certification from Roon Labs.

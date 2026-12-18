@@ -1,47 +1,67 @@
-# Running FlightDeck with Docker
+# FlightDeck for Roon 0.9.14 with Docker
 
-The FlightDeck image runs on its own. It is the same image RHEOS's installer adds beside RHEOS, so if you use
-RHEOS you already have it: turn it on or off in **Roon → Settings → Extensions → RHEOS → Settings → FlightDeck**.
+FlightDeck runs as a separate Roon extension. One server serves every browser in the house. If you already have it running, [update your existing installation](#update).
 
-## What you need
+## Requirements
 
-- An always-on Linux host (amd64 or arm64) with Docker Engine and the Compose plugin, on the same LAN as your Roon
-  Server. Wired Ethernet is best.
-- Port **8440** free on that host. FlightDeck uses only that port. If something already holds it — often another
-  FlightDeck — the container logs that the port is in use and stops; it never picks a different port, so two
-  FlightDecks can never register as the same Roon extension.
+- A Linux host with Docker Engine and the Compose plugin on the same LAN as Roon Server. The image supports AMD64 and ARM64.
+- TCP port **8440** for the browser interface. Optional HTTPS uses TCP **8443**.
+- A persistent data directory writable by the container user, UID 1000.
 
-## Install
+Keep FlightDeck on your home network. Its pages have no login. Anyone who can reach them can control playback. Leave both ports closed to the internet.
 
-```bash
-mkdir -p ~/flightdeck/data && cd ~/flightdeck
-cp /path/to/FlightDeck/release/compose.yaml .
-sudo chown 1000:1000 data                                  # the container runs as uid 1000
-echo 'FLIGHTDECK_IMAGE=<published image>@sha256:<digest>' > .env
-docker compose up -d
-```
+## New installation
 
-Then, in Roon: **Settings → Extensions → enable FlightDeck**, and open `http://<host-address>:8440/` on a phone,
-tablet or TV browser. `http://flightdeck.local:8440/` works on devices that resolve `.local` names; many TVs do not,
-so the address is the dependable one. The step-by-step TV guide is at `/setup`.
-
-## Keep it on your LAN
-
-FlightDeck's pages have no login: anyone who can reach port 8440 can see what is playing and control your zones.
-Never forward 8440 through your router or expose it to the internet.
-
-## Update, stop, remove
+Run these commands once in a new folder. They download the [Compose file](compose.yaml) and select the published [0.9.14 image](https://hub.docker.com/r/rheos/flightdeck/tags) by its exact digest.
 
 ```bash
-echo 'FLIGHTDECK_IMAGE=<new image>@sha256:<new digest>' > .env && docker compose up -d   # update
-docker compose down                                                                     # stop
+(
+  set -eu
+  umask 077
+  mkdir "$HOME/flightdeck"
+  cd "$HOME/flightdeck"
+  curl -fsSL https://raw.githubusercontent.com/LINVALE/FlightDeck/main/release/compose.yaml -o compose.yaml
+  mkdir data
+  sudo chown 1000:1000 data
+  printf '%s\n' 'FLIGHTDECK_IMAGE=rheos/flightdeck:0.9.14@sha256:f971d0efcca7c40403f9409079d6e19052856ec61f292ee52ffbef3a6a058a54' > .env
+  docker compose pull
+  docker compose up -d
+)
 ```
 
-`data/` holds the Roon pairing, remembered displays and play history. Keep it to keep them; delete it to start fresh
-(Roon will ask you to enable the extension again).
+In Roon, open **Settings → Extensions** and enable **FlightDeck** by Linvale. Then open `http://flightdeck.local:8440/`. If your browser can’t find that name, replace `flightdeck.local` with the Linux host’s LAN address. The TV guide is at `/setup`.
 
-## Switched off by a host
+You can enable local HTTPS under **Deck settings → Secure access**, or open `/secure` for certificate setup instructions. HTTP remains available for devices such as TVs.
 
-When FlightDeck runs beside a host application such as RHEOS, the host can switch it off by writing
-`host-switch.json` into the data folder. FlightDeck then waits — no web page, not registered with Roon — until it is
-switched on, and the container still reports healthy. On its own there is no such file, and FlightDeck always runs.
+## Update
+
+Keep your existing Compose directory, project name, environment file and data mount. The data folder holds the Roon pairing, remembered displays, settings and play history. Back it up before upgrading.
+
+For a standalone installation, open your existing `.env` file and change **only** the `FLIGHTDECK_IMAGE` line. Keep any other entries.
+
+```dotenv
+FLIGHTDECK_IMAGE=rheos/flightdeck:0.9.14@sha256:f971d0efcca7c40403f9409079d6e19052856ec61f292ee52ffbef3a6a058a54
+```
+
+From the directory containing your Compose file, run the following commands. If your original deployment used flags such as `--env-file`, `-p` or `-f`, keep using those flags.
+
+```bash
+docker compose pull flightdeck
+docker compose up -d flightdeck
+docker compose ps flightdeck
+```
+
+If you installed a separate FlightDeck module from a RHEOS download, use the update instructions in that module. You can update FlightDeck independently of RHEOS. Keep any older host-managed installation with its original launcher. Legacy installations with a `host-switch.json` file can wait for their host to enable them before opening a web page.
+
+## Check the server
+
+If the page doesn’t open, check that FlightDeck is running and that another service hasn’t already taken port 8440.
+
+```bash
+docker compose ps flightdeck
+docker compose logs --tail=50 flightdeck
+```
+
+To stop FlightDeck while keeping the data, run `docker compose stop flightdeck`. To start it again, run `docker compose up -d flightdeck`.
+
+[Back to FlightDeck](../README.md)
