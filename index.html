@@ -151,6 +151,7 @@ footer p{max-width:46em}
 ol.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:900px){ol.steps.three{grid-template-columns:minmax(0,1fr)}}
 #android,#browser{scroll-margin-top:120px}
+.panel ol{margin-top:12px;padding-left:1.3em}
 .promise{margin-top:34px;max-width:46em;padding:20px 24px;border-left:4px solid var(--sage);background:linear-gradient(90deg,rgba(168,207,169,.10),rgba(168,207,169,0));border-radius:0 12px 12px 0}
 .promise strong{display:block;font-family:var(--display);font-weight:500;font-size:clamp(22px,2.6vw,28px);line-height:1.3;color:var(--white)}
 .promise span{display:block;margin-top:8px}
@@ -491,10 +492,16 @@ ol.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
       <div class="twopanels">
         <div class="panel" id="android">
           <h3>On Google TV or Android? Join the test</h3>
-          <p>FlightDeck for Roon is in a Google Play test for Google TV, Android TV, and Android tablets and phones. Google opens an app to everyone only after twelve testers have kept it installed for fourteen days, so every tester brings the public release closer.</p>
-          <p>Ask for an invitation with the email address of the Google account on your device. You will get a link back: press <strong>Become a tester</strong>, then install FlightDeck for Roon from Google Play. It is free, and one sign-up covers every device on that account.</p>
-          <div class="copy"><a class="btn primary" href="mailto:rheos.control@gmail.com?subject=FlightDeck%20for%20Roon%3A%20Android%20test&amp;body=Please%20invite%20me%20to%20the%20FlightDeck%20for%20Roon%20test%20on%20Google%20Play.%0A%0AThe%20Google%20account%20on%20my%20device%3A%20%0AMy%20device%20%28Google%20TV%2C%20Android%20TV%2C%20tablet%20or%20phone%29%3A%20%0A">Ask for an invitation</a></div>
-          <p>No mail app on this device? Write to <span class="addr">rheos.control@gmail.com</span>, or <a href="https://community.roonlabs.com/new-message?username=peter_richardson&amp;title=FlightDeck%20for%20Roon%3A%20Android%20test&amp;body=Please%20invite%20me%20to%20the%20FlightDeck%20for%20Roon%20test%20on%20Google%20Play.%0A%0AThe%20Google%20account%20on%20my%20device%3A%20%0AMy%20device%20%28Google%20TV%2C%20Android%20TV%2C%20tablet%20or%20phone%29%3A%20%0A">send a private message on the Roon Community</a>. There is <a href="https://community.roonlabs.com/t/328312">more about the Android test</a> there too.</p>
+          <p>FlightDeck for Roon is in a Google Play test for Google TV, Android TV, and Android tablets and phones. It is free, and you can join by yourself in a minute:</p>
+          <ol>
+            <li><a href="https://groups.google.com/g/flightdeck-testers">Join the testers' group</a>, signed in with the Google account your device uses for Google Play. No messages are sent to the group.</li>
+            <li><a href="https://play.google.com/apps/testing/com.linvale.flightdeck">Become a tester</a> with that same account.</li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.linvale.flightdeck">Install FlightDeck for Roon from Google Play</a>. For a TV, open that link on a phone or computer and pick the TV as the device: test apps do not show up in a search on the TV. One sign-up covers every device on that account.</li>
+            <li>Keep it installed for at least fourteen days.</li>
+          </ol>
+          <p>Google opens an app to everyone only after twelve testers have kept it installed for fourteen days, so every tester brings the public release closer.</p>
+          <div class="copy"><a class="btn primary" href="https://groups.google.com/g/flightdeck-testers">Start: join the testers' group</a></div>
+          <p>Stuck at any step? <a href="mailto:rheos.control@gmail.com?subject=FlightDeck%20for%20Roon%3A%20Android%20test&amp;body=I%20would%20like%20to%20join%20the%20FlightDeck%20for%20Roon%20test%20on%20Google%20Play%20and%20need%20a%20hand.%0A%0AThe%20Google%20account%20on%20my%20device%3A%20%0AMy%20device%20%28Google%20TV%2C%20Android%20TV%2C%20tablet%20or%20phone%29%3A%20%0AWhere%20I%20got%20stuck%3A%20%0A">Email us</a> at <span class="addr">rheos.control@gmail.com</span>, or <a href="https://community.roonlabs.com/new-message?username=peter_richardson&amp;title=FlightDeck%20for%20Roon%3A%20Android%20test&amp;body=I%20would%20like%20to%20join%20the%20FlightDeck%20for%20Roon%20test%20on%20Google%20Play%20and%20need%20a%20hand.%0A%0AThe%20Google%20account%20on%20my%20device%3A%20%0AMy%20device%20%28Google%20TV%2C%20Android%20TV%2C%20tablet%20or%20phone%29%3A%20%0AWhere%20I%20got%20stuck%3A%20%0A">send a private message on the Roon Community</a>. There is <a href="https://community.roonlabs.com/t/328312">more about the Android test</a> there too.</p>
         </div>
         <div class="panel" id="browser">
           <h3>Prefer a browser?</h3>
@@ -507,7 +514,7 @@ ol.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
       <div class="specwrap">
         <table>
           <tr><th>Rooms</th><td>Any Roon endpoint. HEOS players and RHEOS are not required</td></tr>
-          <tr><th>Screens</th><td>From the Amazon Appstore: Fire TV Sticks and Cubes with Fire OS 6 or later, the Vega OS sticks, Echo Show 15 and 21 (driven with the remote), and Fire tablets from 2022 on. In a Google Play test (<a href="#android">ask for an invitation</a>): Google TV, Android TV, and Android tablets and phones. With the host edition: any current browser on a computer, tablet, phone or TV, and the connected Fire TV viewer</td></tr>
+          <tr><th>Screens</th><td>From the Amazon Appstore: Fire TV Sticks and Cubes with Fire OS 6 or later, the Vega OS sticks, Echo Show 15 and 21 (driven with the remote), and Fire tablets from 2022 on. In a Google Play test (<a href="#android">join it here</a>): Google TV, Android TV, and Android tablets and phones. With the host edition: any current browser on a computer, tablet, phone or TV, and the connected Fire TV viewer</td></tr>
           <tr><th>Runs on</th><td>The device itself (the app), or Docker on Linux, amd64 or arm64, port 8440 (host edition)</td></tr>
           <tr><th>Needs</th><td>Your Roon Server, running on the same home network, and a Roon subscription</td></tr>
           <tr><th>Audio</th><td>FlightDeck plays no audio. Your Roon endpoints play the music exactly as they do now</td></tr>
