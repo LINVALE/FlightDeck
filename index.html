@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FlightDeck for Roon">
-<meta property="og:description" content="FlightDeck for Roon is free on the Amazon Appstore: every room on the screen in front of you, for any Roon endpoint, made for Fire TV and the sofa.">
+<meta property="og:description" content="FlightDeck is free on the Amazon Appstore: every room on the screen in front of you, for any Roon endpoint, made for Fire TV and the sofa.">
 <meta property="og:url" content="https://linvale.github.io/FlightDeck/">
 <meta property="og:image" content="https://linvale.github.io/FlightDeck/img/deck.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <title>FlightDeck for Roon</title>
-<meta name="description" content="FlightDeck for Roon is free on the Amazon Appstore: every room on the screen in front of you, for any Roon endpoint, made for Fire TV and the sofa.">
+<meta name="description" content="FlightDeck is free on the Amazon Appstore: every room on the screen in front of you, for any Roon endpoint, made for Fire TV and the sofa.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Jost:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Layout: black velvet lit from above; real screens framed like televisions and lifted off it; the Sage finish leads. Large type, one reading column, wide galleries. */
@@ -187,6 +187,13 @@ ol.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:700px){.strips li{grid-template-columns:minmax(0,1fr);gap:6px}}
 @media (max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.ways{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
+/* FlightDeck Player: the four setups, the Roon steps and what is untested. */
+#player{scroll-margin-top:120px}
+.setups th{width:14em}
+.setups td p + p{margin-top:8px}
+.player-note{margin-top:40px;max-width:46em;padding:22px 26px;border:1px solid var(--edge);border-left:4px solid var(--sage);border-radius:0 14px 14px 0;background:var(--velvet)}
+.player-note p + p,.player-note ul{margin-top:10px}
+.player-note ul{padding-left:1.2em}
 </style>
 
 </head>
@@ -198,6 +205,7 @@ ol.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
       <a href="#modes">Views</a>
       <a href="#yours">Make it yours</a>
       <a href="#groups">Saved groups</a>
+      <a href="#player">FlightDeck Player</a>
       <a href="#run">Two ways to run it</a>
       <a href="#get">Get it</a>
     </nav>
@@ -209,7 +217,7 @@ ol.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
     <p class="label">For Roon · Free on the Amazon Appstore</p>
     <h1>Every room in your house, on the screen in front of <em>you</em>.</h1>
     <p class="lede">FlightDeck shows and controls your Roon rooms on a television, a tablet or any browser. It is made first for the TV and the sofa, run from the remote, and every screen can be set up its own way.</p>
-    <p class="promise"><strong>Works with any Roon endpoint.</strong><span>And it runs on your Fire TV. Install FlightDeck for Roon from the Amazon Appstore on a Fire TV Stick, Fire TV Cube, Echo Show 15 or 21, or Fire tablet, and it runs entirely on that device, with no NAS, Raspberry Pi or PC to set up; all it needs is your Roon Server. Your endpoints play the music exactly as they do now, and FlightDeck is the screen and the controls.</span></p>
+    <p class="promise"><strong>Works with any Roon endpoint.</strong><span>And it runs on your Fire TV. Install FlightDeck from the Amazon Appstore on a Fire TV Stick, Fire TV Cube, Echo Show 15 or 21, or Fire tablet, and it runs entirely on that device, with no NAS, Raspberry Pi or PC to set up; all it needs is your Roon Server. Your endpoints play the music exactly as they do now, and FlightDeck is the screen and the controls.</span></p>
     <div class="cta">
       <a class="btn primary" href="https://www.amazon.com/dp/B0HKJ62PDZ">Get it on the Amazon Appstore</a>
       <a class="btn" href="#modes">See it on a TV</a>
@@ -430,6 +438,8 @@ ol.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
       <div class="remote">
         <div class="say">
           <p>On a TV, FlightDeck is controlled with the D-pad when there is one, or with a pointer if you prefer. The words are sized for a sofa ten feet away.</p>
+          <p>Text size is a setting for each screen: Automatic, Small, Default, Large or Largest. On a television the cards, menus, Settings and a room's own controls all grow with it, and on a tablet a room's cover and words follow Large and Largest too.</p>
+          <p><strong>Music, not trailers.</strong> A Fire TV's Home screen plays trailers with sound, right over your music. FlightDeck notices, shows you the switch that silences them, and opens the Fire TV's Settings for you. It never changes the setting itself.</p>
           <p>In a browser, the mouse and keyboard work as you would expect.</p>
         </div>
         <div>
@@ -443,6 +453,70 @@ ol.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
     </div>
   </section>
 
+  <section id="player">
+    <div class="wrap">
+      <p class="label">FlightDeck Player · a preview · Fire TV</p>
+      <h2>Let Roon play on the TV box itself.</h2>
+      <p class="intro">FlightDeck Player turns a TV box into a Roon audio player. Roon plays to the box, and the box plays the music through the TV's speakers, or sends it on by HDMI to a soundbar or an AV receiver. It is off until you turn it on, and it is a preview: we have run it on Fire TV, and on one onn Google TV box.</p>
+      <ul class="notes">
+        <li>It needs a real Roon Server. It is not shown in the demo house, and it is not offered on phones, tablets or Echo Show.</li>
+        <li>On the Vega Fire TV sticks it plays while FlightDeck is on screen, and keeps the TV awake as a video app does; after 4 hours with no button press the Fire TV asks whether you are still watching. If you leave FlightDeck, the music stops about 20 minutes after your last button press: open FlightDeck again before then and it plays on. Back brings FlightDeck back from the screensaver, and after a restart you open FlightDeck once. On Vega, Roon's slider sets the player's own level, and there is no receiver control, setup choice or Timing yet.</li>
+        <li>On Google TV and Android TV boxes the switch is offered too. We have played it on one onn box through its TV's speakers; other boxes are untested. Tell us how it goes.</li>
+        <li>Roon sees it as an ordinary network audio player, driven through Roon's own Squeezebox support. It is not certified by Roon.</li>
+      </ul>
+
+      <h3 class="sub">Switch it on, then say how the box is connected</h3>
+      <p class="intro">On the TV, open FlightDeck's Settings, choose the <strong>Player</strong> tab and press <strong>FlightDeck Player (preview)</strong> to turn it on. Then choose <strong>Sound goes to</strong>:</p>
+      <div class="specwrap">
+        <table class="setups">
+          <tr><th>The TV's speakers</th><td><p>The box is plugged into the TV and you listen through the TV. Music plays at 48 kHz and the TV remote's volume works as usual.</p><p>It does not turn the TV on or switch it to the box. The TV must be on and showing the box, or Roon plays silently.</p></td></tr>
+          <tr><th>A soundbar or receiver through the TV</th><td><p>As above, with the sound passed on by ARC or eARC. A Denon or Marantz receiver that answers on your network is switched on and put on the TV's sound when Roon plays, and Roon pauses once if another source takes it.</p><p>Plain ARC tops out at 48 kHz stereo. eARC can carry more, but only if both the TV and the receiver do eARC. On the TV, set the digital audio output to pass-through or auto.</p></td></tr>
+          <tr><th>A soundbar with its own HDMI input <span class="next">untested</span></th><td><p>The box is plugged into the soundbar. Stereo is sent as 5.1 so that up to 192 kHz can reach it.</p><p>We have no such soundbar, so we do not know whether yours takes 5.1 at high rates or mixes it down. Tell us.</p></td></tr>
+          <tr><th>A receiver with the box plugged in</th><td><p>Up to 192 kHz reaches the receiver. A Denon or Marantz receiver is switched on and put on the box's input when you play; any other receiver must be switched on by hand.</p></td></tr>
+        </table>
+      </div>
+
+      <div class="twopanels">
+        <div class="panel">
+          <h3>In Roon</h3>
+          <ol>
+            <li>Settings › Setup: turn on <strong>Squeezebox Support</strong> (Roon's own setting name).</li>
+            <li>Settings › Audio: under Squeezebox, press <strong>Enable</strong> on <strong>FlightDeck Player (&lt;room&gt;)</strong>, named after the room your screen is set to.</li>
+            <li>Roon calls the new zone <strong>Unnamed</strong>: give it your room's name.</li>
+            <li>Choose it as the zone and press Play.</li>
+          </ol>
+          <p>On a Google TV box, Roon also lists the box's built-in Chromecast. That one is not FlightDeck Player: playing to it puts Roon's own picture on the TV.</p>
+          <p>With a Denon or Marantz receiver, also press Enable in Settings › Extensions on <strong>Receiver for &lt;name&gt;</strong> and <strong>Pause for &lt;name&gt;</strong>.</p>
+        </div>
+        <div class="panel">
+          <h3>Volume and timing</h3>
+          <ul>
+            <li>A new player starts at 50 on Roon's slider, not Roon's usual 100 (full scale).</li>
+            <li><strong>Roon's volume slider</strong> can set the receiver's own volume, or only this player's level. You choose, per player.</li>
+            <li>If Roon switches a receiver on and it comes on louder than it was, it is put back to its previous level once. It is never raised.</li>
+            <li><strong>Timing with other rooms:</strong> Earlier, Later and Back to Roon's time, 10 ms a press, while the music plays. Roon has no delay setting for these players.</li>
+            <li>If there is no sound, Settings says so.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub">The signal path, for whatever is playing</h3>
+      <p class="intro">On Now Playing, press the format line under the title, such as <em>FLAC 96 kHz / 24-bit</em>. FlightDeck shows Roon's own signal path for that room, one step per line, each coloured by its quality as Roon rates it. It works in every room Roon plays to. On a FlightDeck Player it carries on into the box: what the Player received, how it was decoded, whether Android sends it straight out or through its mixer (worked out from what Android reports), where resolution is lost if it is, and what goes out on HDMI with what your TV or receiver accepts. On a Vega stick it stops where the Player hands the music to the Fire TV. It uses Deep Roon, which you can turn off in Settings.</p>
+
+      <div class="player-note">
+        <p><strong>Untested, and we would like to hear about it:</strong></p>
+        <ul>
+          <li>Google TV and Android TV boxes beyond that one onn, NVIDIA Shield and Google TV Streamer, and Fire TV sticks with 1 GB of memory.</li>
+          <li>A soundbar with its own HDMI input, and eARC hi-res behind a TV.</li>
+          <li>Receivers and soundbars that are not Denon or Marantz.</li>
+          <li>Groups that mix the Player with other kinds of Roon players. A box that has only just woken can start about a second late, and Roon corrects it within about 15 seconds.</li>
+          <li>Grouping with other rooms on a Vega stick.</li>
+        </ul>
+        <p>To turn it off, press the same switch in Settings › Player. Roon keeps showing the device until you Forget it in Settings › Audio.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="run">
     <div class="wrap">
       <p class="label">Two ways to run it</p>
@@ -451,7 +525,7 @@ ol.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
         <div class="panel">
           <p class="label">Amazon Appstore · Fire OS 6 and later · Vega OS</p>
           <h3>Everything on the stick</h3>
-          <p><a href="https://www.amazon.com/dp/B0HKJ62PDZ">FlightDeck for Roon</a>, free on the Amazon Appstore, runs the FlightDeck extension on the device itself: a Fire TV Stick or Cube, an Echo Show 15 or 21, or a Fire tablet. No NAS, Raspberry Pi or PC is needed to host FlightDeck.</p>
+          <p><a href="https://www.amazon.com/dp/B0HKJ62PDZ">FlightDeck</a>, free on the Amazon Appstore, runs the FlightDeck extension on the device itself: a Fire TV Stick or Cube, an Echo Show 15 or 21, or a Fire tablet. No NAS, Raspberry Pi or PC is needed to host FlightDeck.</p>
           <p>Install the app and open it, then enable its named entry in <strong>Roon → Settings → Extensions</strong>. Each device has its own entry. Your Roon Server must still be running and reachable on your home network.</p>
           <p>The app is the screen for the device it is installed on. To use other phones, tablets or browsers too, add the host edition.</p>
         </div>
@@ -470,11 +544,11 @@ ol.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
     <div class="wrap">
       <p class="label">Get it</p>
       <h2>Three steps to your first FlightDeck screen.</h2>
-      <p class="tested">FlightDeck for Roon is free on the Amazon Appstore. A Fire TV Stick is often under $20, which makes it an inexpensive way to turn any TV into a Roon screen for every room.</p>
+      <p class="tested">FlightDeck is free on the Amazon Appstore. A Fire TV Stick is often under $20, which makes it an inexpensive way to turn any TV into a Roon screen for every room.</p>
       <ol class="steps three">
         <li>
           <h3>Install it</h3>
-          <p>Install <strong>FlightDeck for Roon</strong> from the Amazon Appstore on a Fire TV Stick, Fire TV Cube, Echo Show 15 or 21, or Fire tablet.</p>
+          <p>Install <strong>FlightDeck</strong> from the Amazon Appstore on a Fire TV Stick, Fire TV Cube, Echo Show 15 or 21, or Fire tablet.</p>
           <p>On the TV, type the whole name and then select the search button; the suggestions shown while you type do not list it. Or open the Appstore page on a computer or phone, sign in with the Amazon account your Fire TV uses, and send it to your Fire TV from there.</p>
           <div class="copy"><a class="btn primary" href="https://www.amazon.com/dp/B0HKJ62PDZ">Open the Appstore page</a></div>
         </li>
@@ -492,11 +566,11 @@ ol.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
       <div class="twopanels">
         <div class="panel" id="android">
           <h3>On Google TV or Android? Join the test</h3>
-          <p>FlightDeck for Roon is in a Google Play test for Google TV, Android TV, and Android tablets and phones. It is free, and you can join by yourself in a minute:</p>
+          <p>FlightDeck is in a Google Play test for Google TV, Android TV, and Android tablets and phones. It is free, and you can join by yourself in a minute:</p>
           <ol>
             <li><a href="https://groups.google.com/g/flightdeck-testers/about">Open the testers' group</a> signed in with the Google account your device uses for Google Play, and press <b>Join group</b>. No messages are sent to the group. If we have already added you, go straight to step 2.</li>
             <li><a href="https://play.google.com/apps/testing/com.linvale.flightdeck">Become a tester</a> with that same account.</li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.linvale.flightdeck">Install FlightDeck for Roon from Google Play</a>. For a TV, open that link on a phone or computer and pick the TV as the device: test apps do not show up in a search on the TV. One sign-up covers every device on that account.</li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.linvale.flightdeck">Install FlightDeck from Google Play</a>. For a TV, open that link on a phone or computer and pick the TV as the device: test apps do not show up in a search on the TV. One sign-up covers every device on that account.</li>
             <li>Keep it installed for at least fourteen days.</li>
           </ol>
           <p>Google opens an app to everyone only after twelve testers have kept it installed for fourteen days, so every tester brings the public release closer.</p>
@@ -517,8 +591,8 @@ ol.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
           <tr><th>Screens</th><td>From the Amazon Appstore: Fire TV Sticks and Cubes with Fire OS 6 or later, the Vega OS sticks, Echo Show 15 and 21 (driven with the remote), and Fire tablets from 2022 on. In a Google Play test (<a href="#android">join it here</a>): Google TV, Android TV, and Android tablets and phones. With the host edition: any current browser on a computer, tablet, phone or TV, and the connected Fire TV viewer</td></tr>
           <tr><th>Runs on</th><td>The device itself (the app), or Docker on Linux, amd64 or arm64, port 8440 (host edition)</td></tr>
           <tr><th>Needs</th><td>Your Roon Server, running on the same home network, and a Roon subscription</td></tr>
-          <tr><th>Audio</th><td>FlightDeck plays no audio. Your Roon endpoints play the music exactly as they do now</td></tr>
-          <tr><th>Privacy</th><td>No account, no analytics, no advertising. It talks to your Roon Server on your own network. <a href="privacy.html">Privacy notice</a></td></tr>
+          <tr><th>Audio</th><td>FlightDeck plays no audio itself. Your Roon endpoints play the music exactly as they do now. The one exception is FlightDeck Player, a preview you can turn on for a Fire TV box (<a href="#player">see above</a>)</td></tr>
+          <tr><th>Privacy</th><td>No account, no analytics, no advertising. It talks to your Roon Server on your own network and, only if you turn on FlightDeck Player and choose a Denon or Marantz receiver, to that receiver. <a href="privacy.html">Privacy notice</a></td></tr>
           <tr><th>Updates</th><td>Through the Appstore, by themselves. Help → About shows which version you have</td></tr>
           <tr><th>Price</th><td>Free</td></tr>
           <tr><th>Licence</th><td>FSL-1.1-MIT: the source is published, and each version becomes MIT after two years</td></tr>
