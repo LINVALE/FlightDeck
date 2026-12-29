@@ -1,0 +1,22 @@
+# FlightDeck on its own, with Docker Compose. See release/INSTALL-DOCKER.md.
+#
+# Set FLIGHTDECK_IMAGE to the published image, pinned by digest (repository@sha256:…), for example in a .env file
+# beside this one. RHEOS users install this independent module as a separate Compose service.
+services:
+  flightdeck:
+    image: "${FLIGHTDECK_IMAGE:?set FLIGHTDECK_IMAGE to the FlightDeck image, repository@sha256:...}"
+    # Roon discovery and the flightdeck.local name both need the LAN itself, not a Docker bridge network.
+    # Optional Secure access uses TCP 8443 when enabled in FlightDeck.
+    # Its CA identity and renewal state persist in the same /data volume below.
+    network_mode: host
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp
+    volumes:
+      # FlightDeck keeps its Roon pairing, remembered displays and play history here. Owned by uid 1000.
+      - ./data:/data
+    stop_grace_period: 10s
